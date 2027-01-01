@@ -6,13 +6,15 @@ type Todo = {
   done: boolean
 }
 
+const API = 'https://my-first-server-nyp5.onrender.com'
+
 function FetchPage() {
   const [todos, setTodos] = useState<Todo[]>([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(true)
 
   async function load() {
-    const response = await fetch('http://localhost:3000/todos')
+    const response = await fetch(API + '/todos')
     const data = await response.json()
     setTodos(data)
     setLoading(false)
@@ -25,7 +27,7 @@ function FetchPage() {
   async function addTodo() {
     const text = input.trim()
     if (!text) return
-    const response = await fetch('http://localhost:3000/todos', {
+    const response = await fetch(API + '/todos', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text })
@@ -38,7 +40,7 @@ function FetchPage() {
   async function toggleTodo(id: number) {
     const todo = todos.find(t => t.id === id)
     if (!todo) return
-    await fetch(`http://localhost:3000/todos/${id}`, {
+    await fetch(`${API}/todos/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ done: !todo.done })
@@ -47,7 +49,7 @@ function FetchPage() {
   }
 
   async function deleteTodo(id: number) {
-    await fetch(`http://localhost:3000/todos/${id}`, {
+    await fetch(`${API}/todos/${id}`, {
       method: 'DELETE'
     })
     setTodos(todos.filter(t => t.id !== id))
